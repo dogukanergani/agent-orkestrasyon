@@ -6,7 +6,7 @@ Kurmak için Node.js gerekir. Komutlar `npx skills` aracını kullanır. Kurmada
 
 | # | Skill | Ne yapar | Kaynak | Lisans |
 |---|---|---|---|---|
-| 1 | grill-me | Claude sana soru sorarak ne yapılacağı konusunda anlaşana kadar seni sıkıştırır | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) | MIT |
+| 1 | grill-me (+ grilling) | Claude sana soru sorarak ne yapılacağı konusunda anlaşana kadar seni sıkıştırır. `grill-me` işi `grilling` skill'ine devreder, ikisini birlikte kur | [grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me), [grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) (mattpocock/skills) | MIT |
 | 2 | agent-browser | Ajanın tarayıcıyı komut satırından sürmesi | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser/tree/main/skills/agent-browser) | Apache-2.0 |
 | 3 | find-skills | İş için uygun skill arar ve kurmayı önerir | [vercel-labs/skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills) | MIT |
 | 4 | frontend-design (Anti-UI Slop yerine) | "Yapay zeka işi" görünen arayüz yerine özgün tasarım üretir | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Skill klasöründeki `LICENSE.txt` |
@@ -27,6 +27,7 @@ Kurulum komutları denenmemiştir. Çalışmazsa kaynak repo'nun README'sine bak
 
 ```powershell
 npx skills add mattpocock/skills --skill grill-me --agent claude-code
+npx skills add mattpocock/skills --skill grilling --agent claude-code
 npx skills add vercel-labs/agent-browser --skill agent-browser --agent claude-code
 npx skills add vercel-labs/skills --skill find-skills --agent claude-code
 npx skills add anthropics/skills --skill frontend-design --agent claude-code
@@ -41,6 +42,9 @@ npx skills add coreyhaines31/marketingskills --skill pricing --agent claude-code
 ```
 
 Notlar:
+- `grill-me` tek başına çalışmaz, `grilling` skill'i de kurulu olmalı.
+- `video-lens` kendi Python ortamını kurar ve rapordan paylaşım linki üretebilir. Link üretmeden önce ne yayınlanacağına dikkat et.
+- `seo-audit`, `ai-seo`, `content-strategy` ve `pricing` başka skill'lere de yönlendirir (`programmatic-seo`, `schema`, `copywriting`, `paywalls`). Bunlar bu listede yok, aynı repo'dan ayrıca kurulabilir.
 - `agent-browser` ayrıca `npm install -g agent-browser` ve Chromium indirmesi ister.
 - `video-use` için `ffmpeg` kurulu olmalı.
 - `web-design-guidelines` kuralları çalışırken internetten çeker.
