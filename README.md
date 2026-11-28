@@ -1,0 +1,38 @@
+# agent-orkestrasyon
+
+Claude Code skill'i. Alt agent çalıştırırken işin seviyesine ve kalan limite göre model seçer (GPT Luna / Claude Haiku, GPT Sol, Claude Sonnet, Claude Opus). 20 dolarlık GPT ve Claude paketlerine göre ayarlıdır. Her işte hangi ajanın çalıştığını ve ne kadar limit harcandığını raporlar.
+
+## Kurulum (Windows, PowerShell)
+
+1. Skill'i kullanıcı skill klasörüne klonla:
+
+   ```powershell
+   git clone <bu-reponun-adresi> "$env:USERPROFILE\.claude\skills\agent-orkestrasyon"
+   ```
+
+2. Codex CLI'ı kur ve giriş yap:
+
+   ```powershell
+   npm install -g @openai/codex
+   codex
+   ```
+
+3. Limit okumak için [Win-CodexBar](https://github.com/nesszer/Win-CodexBar) CLI'ını indir (release sayfasındaki `CodexBarCLI-...-windows-x64.zip`, `.sha256` dosyasıyla hash'i doğrula) ve şuraya aç:
+
+   ```
+   %USERPROFILE%\Tools\codexbar-cli\bin\codexbar-cli.exe
+   ```
+
+4. Claude limitini okuması için bir kez izin ver (isteğe bağlı, kapalıyken skill senden `/usage` değerini ister):
+
+   ```powershell
+   & "$env:USERPROFILE\Tools\codexbar-cli\bin\codexbar-cli.exe" config claude-code-credentials allow
+   ```
+
+5. Claude Code'u yeniden başlat. Skill her projede görünür.
+
+## Güncelleme
+
+```powershell
+git -C "$env:USERPROFILE\.claude\skills\agent-orkestrasyon" pull
+```
