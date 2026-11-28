@@ -1,6 +1,6 @@
 # agent-orkestrasyon
 
-Claude Code skill'i. Alt agent çalıştırırken işin seviyesine ve kalan limite göre model seçer (GPT Luna / Claude Haiku, GPT Sol, Claude Sonnet, Claude Opus). 20 dolarlık GPT ve Claude paketlerine göre ayarlıdır. Her işte hangi ajanın çalıştığını ve ne kadar limit harcandığını raporlar.
+Claude Code skill'i. Alt agent çalıştırırken işin seviyesine ve kalan limite göre model seçer (Claude Haiku, Sonnet, Opus, onayla Fable; resim dosyaları için GPT). 100 dolarlık Claude (Max 5x) ve 20 dolarlık GPT paketine göre ayarlıdır. GPT, Claude limiti dolmak üzereyken onayla yedek olarak da kullanılır. Her işte hangi ajanın çalıştığını ve ne kadar limit harcandığını raporlar.
 
 ## Kurulum (Windows, PowerShell)
 
