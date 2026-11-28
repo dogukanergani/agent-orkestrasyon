@@ -31,6 +31,10 @@ Claude Code skill'i. Alt agent çalıştırırken işin seviyesine ve kalan limi
 
 5. Claude Code'u yeniden başlat. Skill her projede görünür.
 
+## Önerilen diğer skill'ler
+
+Başkalarının yazdığı skill'lerin listesi ve kurulum komutları: [SKILLS.md](SKILLS.md)
+
 ## Güncelleme
 
 ```powershell
