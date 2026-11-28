@@ -1,4 +1,4 @@
-﻿# agent-orkestrasyon
+# agent-orkestrasyon
 
 Claude Code skill'i. Alt agent çalıştırırken işin seviyesine ve kalan limite göre model seçer (GPT Luna / Claude Haiku, GPT Sol, Claude Sonnet, Claude Opus). 20 dolarlık GPT ve Claude paketlerine göre ayarlıdır. Her işte hangi ajanın çalıştığını ve ne kadar limit harcandığını raporlar.
 
