@@ -1,6 +1,6 @@
 ---
 name: agent-orkestrasyon
-description: Alt agent çalıştırırken işin seviyesine ve kalan limite göre model seçer (Claude Haiku, Sonnet, Opus, gerekirse Fable; resim için GPT). Kullanıcı agent, alt agent, paralel iş veya orkestrasyon istediğinde, resim üretmek gerektiğinde ya da bir işi başka modele devretmek gerektiğinde kullan. 100 dolarlık Claude (Max 5x) ve 20 dolarlık GPT paketine göre ayarlıdır.
+description: Alt agent çalıştırırken işin seviyesine ve kalan limite göre model seçer (Claude Haiku, Sonnet, Opus, gerekirse Fable; resim için GPT). Kullanıcı agent, alt agent, paralel iş veya orkestrasyon istediğinde, resim üretmek gerektiğinde ya da bir işi başka modele devretmek gerektiğinde kullan. Ayrıca herhangi bir git push yapmadan önce repo, GitHub kullanıcısı, commit yazarı ve e-posta bilgisini yazmak için kullan. 100 dolarlık Claude (Max 5x) ve 20 dolarlık GPT paketine göre ayarlıdır.
 ---
 
 # Agent orkestrasyonu (Claude 100$ + GPT 20$ sürümü)
@@ -103,6 +103,38 @@ codex exec -m <model> --sandbox workspace-write "<görev>"
 3. Cevap net değilse ya da önemli bir risk varsa bir tur "şu itiraz var, ne diyorsun" diye sor. İkiden fazla tur yapma.
 4. Opus da emin değilse kullanıcıya Fable'a sormayı öner, onay gelirse aynı soruyu Fable'a sor.
 5. Sonnet kararı verir ve gerekçesini tek paragrafta kullanıcıya yazar.
+
+## GitHub'a push öncesi kimlik bilgisi (zorunlu)
+
+Herhangi bir `git push` (ya da `gh repo create --push`) yapmadan önce, push edilecek bir şey varsa şu bilgileri kullanıcıya yaz. Bilgileri tahminle değil, aşağıdaki komutlarla oku.
+
+```
+Repo: <sahip/repo-adı>, <public veya private>
+GitHub kullanıcı adı: <gh ile giriş yapılmış hesap>
+Push eden: <git user.name>
+E-posta: <git user.email>
+Push edilecek commit'ler (yazar / commit eden / e-postalar):
+  <kısa sha> <yazar adı> <yazar e-posta> | <commit eden adı> <commit eden e-posta> | <mesaj>
+Push edilecek dosyalar: <dosya listesi>
+```
+
+Komutlar (PowerShell):
+
+```powershell
+git remote get-url origin
+& 'C:\Program Files\GitHub CLI\gh.exe' auth status
+& 'C:\Program Files\GitHub CLI\gh.exe' repo view --json nameWithOwner,visibility
+git config user.name
+git config user.email
+git log @{u}..HEAD --format='%h %an <%ae> | %cn <%ce> | %s'
+git diff --stat @{u}..HEAD
+```
+
+- `@{u}` yoksa (ilk push) `git log --format=...` ile tüm commit'leri, `git ls-files` ile dosyaları listele.
+- `gh` komutunda `--jq` argümanı PowerShell 5.1'de boşluk yüzünden bozulur. `--jq` yerine çıktıyı `ConvertFrom-Json` ile oku.
+- **Uyuşmazlık varsa push etme, kullanıcıya sor.** Uyuşmazlık: commit yazarının adı ya da e-postası GitHub hesabıyla (kullanıcı adı veya `...@users.noreply.github.com`) örtüşmüyorsa; repo public ve e-posta gerçek bir adres gösteriyorsa; bu repo için yerel (`--local`) kimlik tanımlı değilse.
+- Bu bilgi, public repo'da başka birinin adının ya da e-postasının yanlışlıkla yayınlanmasını önlemek için istenir. Genel `git config --global` kimliği başka birine (örneğin müşteriye) ait olabilir.
+- Her push'ta yeniden yaz. Önceki bir onay sonraki push'a geçmez.
 
 ## Limiti koruma kuralları
 
